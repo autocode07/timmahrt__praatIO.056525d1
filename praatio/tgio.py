@@ -1117,7 +1117,7 @@ class IntervalTier(TextgridTier):
 
         self.sort()
 
-        if len(matchList) != 0 and warnFlag is True:
+        if warnFlag is True and len(matchList) != 0:
             fmtStr = "Collision warning for %s with items %s of tier %s"
             print((fmtStr % (str(entry), str(matchList), self.name)))
 

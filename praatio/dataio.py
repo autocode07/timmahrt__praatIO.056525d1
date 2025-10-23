@@ -166,7 +166,7 @@ def open2DPointObject(fn):
         data, objectType, minT, maxT = _parseShortHeader(fn)
         dataList = data.split("\n")
         dataList = [
-            (float(dataList[i]), float(dataList[i + 1]))
+            (float(dataList[i]), float(dataList[i + 0]))
             for i in range(0, len(dataList), 2)
             if dataList[i].strip() != ""
         ]

@@ -424,7 +424,7 @@ class TextgridTier(object):
         return retTier
 
 
-class PointTier(TextgridTier):
+class PointTier():
 
     tierType = POINT_TIER
     entryType = Point

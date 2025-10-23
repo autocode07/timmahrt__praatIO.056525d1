@@ -1460,8 +1460,6 @@ class Textgrid:
         tg = Textgrid()
         for tierName in self.tierNameList:
             tier = self.tierDict[tierName]
-            if len(tier.entryList) > 0:
-                tier = tier.editTimestamps(offset, allowOvershoot)
 
             tg.addTier(tier)
 

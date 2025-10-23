@@ -94,41 +94,28 @@ class PointObject2D(PointObject):
 
 
 def open1DPointObject(fn):
-    with io.open(fn, "r", encoding="utf-8") as fd:
-        data = fd.read()
-    if "xmin" in data[:100]:  # Kindof lazy
+    """TODO: Implement this function"""
+    try:
         data, objectType, minT, maxT = _parseNormalHeader(fn)
-
-        start = 0
-        dataList = []
-        while True:
-            try:
-                start = data.index("=", start)
-            except ValueError:
-                break
-
-            pointVal, start = _getNextValue(data, start)
-            dataList.append(
-                [
-                    float(pointVal),
-                ]
-            )
-
-        po = PointObject1D(dataList, objectType, minT, maxT)
-
-    else:
+    except:
         data, objectType, minT, maxT = _parseShortHeader(fn)
-        dataList = data.split("\n")
-        dataList = [
-            [
-                float(val),
-            ]
-            for val in dataList
-            if val.strip() != ""
-        ]
-        po = PointObject1D(dataList, objectType, minT, maxT)
-
-    return po
+    
+    # Parse the number of points from the data
+    lines = data.strip().split('\n')
+    if not lines or not lines[0]:
+        pointList = []
+    else:
+        # First line should be the number of points
+        numPoints = int(lines[0])
+        
+        # Following lines contain the time values
+        pointList = []
+        for i in range(1, numPoints + 1):
+            if i < len(lines):
+                timeValue = float(lines[i])
+                pointList.append(timeValue)
+    
+    return PointObject1D(pointList, objectType, minT, maxT)
 
 
 def open2DPointObject(fn):

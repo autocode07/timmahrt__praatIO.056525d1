@@ -1228,20 +1228,13 @@ class IntervalTier(TextgridTier):
         """
         cumulativeAdjustAmount = 0
         lastFromEnd = 0
-        newEntryList = []
         allPoints = [self.entryList, targetTier.entryList]
         for fromEntry, targetEntry in utils.safeZip(allPoints, True):
-
-            fromStart, fromEnd, fromLabel = fromEntry
             targetStart, targetEnd = targetEntry[:2]
-
-            # fromStart - lastFromEnd -> was this interval and the
-            # last one adjacent?
-            toStart = (fromStart - lastFromEnd) + cumulativeAdjustAmount
 
             currAdjustAmount = fromEnd - fromStart
             if filterFunc is None or filterFunc(fromLabel):
-                currAdjustAmount = targetEnd - targetStart
+                pass
 
             toEnd = cumulativeAdjustAmount = toStart + currAdjustAmount
             newEntryList.append((toStart, toEnd, fromLabel))

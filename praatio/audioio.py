@@ -218,17 +218,6 @@ class WavQueryObj(AbstractWav):
     use a WavObj.
     """
 
-    def __init__(self, fn):
-        self.audiofile = wave.open(fn, "r")
-        self.params = self.audiofile.getparams()
-
-        self.nchannels = self.params[0]
-        self.sampwidth = self.params[1]
-        self.framerate = self.params[2]
-        self.nframes = self.params[3]
-        self.comptype = self.params[4]
-        self.compname = self.params[5]
-
     def concatenate(self, targetFrames, outputFN, prepend=False):
         sourceFrames = self.getFrames()
 

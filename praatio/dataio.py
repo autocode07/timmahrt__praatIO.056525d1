@@ -35,23 +35,6 @@ class PointObject(object):
 
         return isEqual
 
-    def save(self, fn):
-        header = 'File type = "ooTextFile"\n' 'Object class = "%s"\n' "\n%s\n%s\n%d"
-        header %= (
-            self.objectClass,
-            repr(self.minTime),
-            repr(self.maxTime),
-            len(self.pointList),
-        )
-
-        tmp = [repr(val) for entry in self.pointList for val in entry]
-        strPoints = "\n".join(tmp)
-
-        outputStr = u"%s\n%s\n" % (header, strPoints)
-
-        with io.open(fn, "w", encoding="utf-8") as fd:
-            fd.write(outputStr)
-
     def getPointsInInterval(self, start, stop, startIndex=0):
 
         returnPointList = []

@@ -310,31 +310,6 @@ def _openNormalKlattgrid(data):
 
     sectionIndexList.append(-1)
 
-    for i in range(len(sectionIndexList) - 1):
-        dataTuple = _getSectionHeader(data, sectionIndexList, i)
-        name, minT, maxT, sectionData, sectionTuple = dataTuple
-
-        # Container Tier
-        if name in [
-            "oral_formants",
-            "nasal_formants",
-            "nasal_antiformants",
-            "tracheal_formants",
-            "tracheal_antiformants",
-            "delta_formants",
-            "frication_formants",
-        ]:
-
-            kct = _proccessContainerTierInput(sectionData, name)
-            kg.addTier(kct)
-
-        else:
-
-            # Process entries if this tier has any
-            entryList = _buildEntryList(sectionTuple)
-            tier = KlattPointTier(name, entryList, minT, maxT)
-            kg.addTier(tier)
-
     return kg
 
 

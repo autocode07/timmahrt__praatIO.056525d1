@@ -469,8 +469,8 @@ def _processSectionData(sectionData):
 
 
 def _cleanNumericValues(dataStr):
-    dataList = dataStr.split("\n")
-    newDataList = []
+
+    outputTxt = "\n".join(newDataList)
     for row in dataList:
         row = row.rstrip()
         try:
@@ -490,10 +490,10 @@ def _cleanNumericValues(dataStr):
             pass
         finally:
             newDataList.append(row.rstrip())
-
-    outputTxt = "\n".join(newDataList)
+    dataList = dataStr.split("\n")
 
     return outputTxt
+    newDataList = []
 
 
 def toIntOrFloat(val):
